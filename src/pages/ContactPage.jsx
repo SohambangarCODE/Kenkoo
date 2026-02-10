@@ -1,5 +1,5 @@
 import React, { useState, useRef } from "react";
-import emailjs from "@emailjs/browser";
+import Swal from 'sweetalert2'
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -16,26 +16,32 @@ function ContactPage() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+  };
 
-    try {
-      await emailjs.sendForm(
-        "YOUR_SERVICE_ID", // Get from EmailJS
-        "YOUR_TEMPLATE_ID", // Get from EmailJS
-        formRef.current,
-        "YOUR_USER_ID" // Get from EmailJS
-      );
+  const onSubmit = async (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.target);
 
-      setSubmitSuccess(true);
-      setFormData({ name: "", email: "", subject: "", message: "" });
+    formData.append("access_key", "365c631f-e663-4da7-9124-015f84960529");
 
-      setTimeout(() => {
-        setSubmitSuccess(false);
-      }, 5000);
-    } catch (error) {
-      console.error("Error sending message:", error);
-      alert("Failed to send message. Please try again.");
-    } finally {
-      setIsSubmitting(false);
+    const object = Object.fromEntries(formData);
+    const json = JSON.stringify(object);
+
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json"
+      },
+      body: json
+    }).then((res) => res.json());
+
+    if (res.success) {
+      Swal.fire({
+  title: "Success!",
+  text: "Message Sent Successfully!",
+  icon: "success"
+});
     }
   };
 
@@ -48,19 +54,19 @@ function ContactPage() {
 
   return (
     <div className="min-h-screen bg-white text-black">
-      <div className="container mx-auto px-4 py-16">
+      <div className="container mx-auto px-4 py-2">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold text-cyan-400 mb-8 text-center">
+          <h1 className="text-4xl font-bold text-[#3C53E8] mb-5 text-center">
             Contact Us
           </h1>
           <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gray-800 rounded-lg shadow-xl p-8 border border-gray-700 transform transition-all duration-300 hover:scale-105">
-              <h2 className="text-2xl font-semibold text-cyan-400 mb-6">
+            <div className="bg-[#05395e] rounded-lg shadow-xl p-8 border border-[#05395e]/80 transform transition-all duration-300">
+              <h2 className="text-2xl font-semibold text-[#38b6ff] mb-6">
                 Get in Touch
               </h2>
               <div className="space-y-6">
                 <div className="flex items-center">
-                  <div className="bg-cyan-500 p-3 rounded-full mr-4">
+                  <div className="bg-[#38b6ff] p-3 rounded-full mr-4">
                     <svg
                       className="w-6 h-6 text-white"
                       fill="none"
@@ -79,7 +85,7 @@ function ContactPage() {
                     <h3 className="font-semibold text-white">Email</h3>
                     <a
                       href="mailto:kenkoohealth@gmail.com?subject=Contact from Kenkoo Website"
-                      className="text-cyan-300 hover:text-cyan-100 transition-colors"
+                      className="text-[#38b6ff] hover:text-[#38b6ff]/80 transition-colors"
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -88,7 +94,7 @@ function ContactPage() {
                   </div>
                 </div>
                 <div className="flex items-center">
-                  <div className="bg-cyan-500 p-3 rounded-full mr-4">
+                  <div className="bg-[#38b6ff] p-3 rounded-full mr-4">
                     <svg
                       className="w-6 h-6 text-white"
                       fill="none"
@@ -109,14 +115,14 @@ function ContactPage() {
                       href="https://wa.me/919356382295"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-cyan-300 hover:text-cyan-100 transition-colors"
+                      className="text-[#38b6ff] hover:text-[#38b6ff]/80 transition-colors"
                     >
                       +91 9356382295
                     </a>
                   </div>
                 </div>
                 <div className="flex items-center">
-                  <div className="bg-cyan-500 p-3 rounded-full mr-4">
+                  <div className="bg-[#38b6ff] p-3 rounded-full mr-4">
                     <svg
                       className="w-6 h-6 text-white"
                       fill="none"
@@ -144,11 +150,11 @@ function ContactPage() {
                 </div>
               </div>
             </div>
-            <div className="bg-gray-800 rounded-lg shadow-xl p-8 border border-gray-700 hover:scale-105">
-              <h2 className="text-2xl font-semibold text-cyan-400 mb-6">
+            <div className="bg-[#05395e] rounded-lg shadow-xl p-8 border border-[#05395e]/80">
+              <h2 className="text-2xl font-semibold text-[#38b6ff] mb-6">
                 Send us a Message
               </h2>
-              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+              <form ref={formRef} onSubmit={onSubmit} className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-300 mb-1">
                     Name
@@ -159,7 +165,7 @@ function ContactPage() {
                     value={formData.name}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:border-transparent"
                     placeholder="Your name"
                   />
                 </div>
@@ -173,7 +179,7 @@ function ContactPage() {
                     value={formData.email}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:border-transparent"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -187,7 +193,7 @@ function ContactPage() {
                     value={formData.subject}
                     onChange={handleChange}
                     required
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:border-transparent"
                     placeholder="What is this regarding?"
                   />
                 </div>
@@ -201,7 +207,7 @@ function ContactPage() {
                     onChange={handleChange}
                     required
                     rows={4}
-                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent"
+                    className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-[#38b6ff] focus:border-transparent"
                     placeholder="How can we help you?"
                   />
                 </div>
@@ -231,7 +237,7 @@ function ContactPage() {
                   className={`w-full py-3 px-4 rounded-md transition-all duration-300 flex items-center justify-center ${
                     isSubmitting
                       ? "bg-gray-600 cursor-not-allowed"
-                      : "bg-cyan-500 hover:bg-cyan-600 text-white"
+                      : "bg-[#3C53E8] hover:bg-[#3C53E8]/90 text-white"
                   }`}
                 >
                   {isSubmitting ? (

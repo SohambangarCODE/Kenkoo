@@ -18,7 +18,7 @@ import DicomPage from "./pages/DicomPage";
 import Homedicom from "./pages/Homedicom";
 import Homecons from "./pages/Homecons";
 import Homescanner from "./pages/Homescanner";
-
+import GeminiChatbot from "./GeminiChatbot";
 
 // import SignInPage from "./pages/SignInPage";
 // import LoginPage from "./pages/LoginPage";
@@ -43,20 +43,20 @@ function App() {
       <AnalyticsTracker />
 
       <Navbar />
-
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/consultancy" element={<ConsultancyPage />} />
-        <Route path="/scanner" element={<ScannerPage />} />
-        <Route path="/dicom" element={<DicomPage />} />
-        <Route path="/about" element={<AboutPage />} />
-        <Route path="/contact" element={<ContactPage />} />
-        <Route path="/homedicom" element={<Homedicom />} />
-        <Route path="/homecons" element={<Homecons />} />
-        <Route path="/homescanner" element={<Homescanner />} />
-        {/* <Route path="/signin" element={<SignInPage />} />
-        <Route path="/login" element={<LoginPage />} /> */}
-      </Routes>
+      <div className="App min-h-screen">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/consultancy" element={<ConsultancyPage />} />
+          <Route path="/scanner" element={<ScannerPage />} />
+          <Route path="/dicom" element={<DicomPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/homedicom" element={<Homedicom />} />
+          <Route path="/homecons" element={<Homecons />} />
+          <Route path="/homescanner" element={<Homescanner />} />
+        </Routes>
+        <GeminiChatbot />
+      </div>
     </Router>
   );
 }

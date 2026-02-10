@@ -1,33 +1,75 @@
 import React from "react";
 import { useEffect, useRef, useState } from "react";
+import GeminiChatbot from "../GeminiChatbot"; // Adjust path if needed
+import Particles from "../particles"; // Adjust path if needed
+import AnimatedContent from "../AnimatedContent"; // Adjust path if needed
 
 function HomePage() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-20">
-        <div className="container mx-auto px-4">
+      <section className="bg-[url('/gridwhitebg.jpg')] bg-cover bg-center py-12 sm:py-16 md:py-12 relative overflow-hidden">
+        {/* Particles background */}
+        <div className="absolute inset-0 z-0">
+          {/* <Particles
+            particleColors={["#05395e", "#38b6ff", "#b4b4b4"]}
+            particleCount={500}
+            particleSpread={20}
+            speed={1}
+            particleBaseSize={80}
+            moveParticlesOnHover={true}
+            alphaParticles={true}
+            disableRotation={false}
+          /> */}
+        </div>
+        <div className="container mx-auto px-3 sm:px-4 z-10 pt-3 sm:pt-6 md:pt-8">
           <div className="max-w-6xl mx-auto">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12 items-center">
               <div>
-                <h1 className="text-5xl lg:text-6xl font-bold text-gray-900 mb-6 leading-tight">
-                  Your AI-powered
+                <h1 className="text-4xl xs:text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold text-[#0F172A] mx-2 sm:mx-8 md:ml-2 mb-3 sm:mb-6 md:mb-4 leading-tight tracking-tight">
+                  The simplest way to
                   <span className="block">
-                    <span className="bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">
-                      health vault{" "}
+                    <span className="text-[#3C53E8] bg-clip-text">
+                      store, share, and understand{" "}
                     </span>
-                    for
+                    your
                   </span>
-                  effortless care
+                  medical data
                 </h1>
-                <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                {/* <AnimatedContent
+                  distance={100}
+                  direction="vertical"
+                  reverse={false}
+                  duration={1.2}
+                  ease="ease.in"
+                  initialOpacity={0.2}
+                  animateOpacity
+                  scale={1.1}
+                  threshold={0.2}
+                  delay={0.3}
+                >
+                </AnimatedContent> */}
+                <p className="text-sm sm:text-base md:text-lg lg:text-xl text-[#0F172A] mb-4 sm:mb-6 md:mb-8 leading-relaxed mx-2 sm:mx-8 md:ml-1.5">
                   We are revolutionising how clinicians remotely monitor and
                   consult with their patients through our AI-powered RPM
                   platform.
                 </p>
-                <div className="flex flex-col sm:flex-row gap-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 mx-2 sm:mx-8 md:mx-0 mb-6 sm:mb-8">
                   <button
-                    className="bg-indigo-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-700 transition-colors shadow-lg"
+                    className="relative z-[5] sm:px-6 md:px-8 sm:py-3 md:py-4  text-sm sm:text-base md:text-lg  w-full sm:w-auto
+                    flex items-center justify-center gap-2 
+         bg-blue-600 text-white font-semibold
+         px-10 py-3
+         rounded-xl
+         border-t-2 border-l-2 border-b-4 border-r-4 border-slate-900
+         shadow-md
+         hover:bg-blue-700
+         active:scale-95
+         hover:-translate-y-0.5
+         transition-all duration-200
+                    
+                    
+                    "
                     onClick={() => {
                       document
                         .getElementById("features")
@@ -36,17 +78,35 @@ function HomePage() {
                   >
                     Start Today
                   </button>
-                  <button className="border-2 border-indigo-600 text-indigo-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-indigo-50 transition-colors">
+                  <button
+                    type="button"
+                    className="relative z-[5] text-[#3C53E8]  sm:px-6 md:px-8 sm:py-3 md:py-4 text-sm sm:text-base md:text-lg hover:bg-[#38b6ff]/20  w-full sm:w-auto
+                    flex items-center justify-center gap-2 
+           font-semibold
+         px-10 py-3
+         rounded-xl
+       border-t-2 border-l-2 border-b-4 border-r-4 border-slate-900
+         shadow-md
+         active:scale-95
+         hover:-translate-y-0.5
+         transition-all duration-200
+                    
+                    "
+                    onClick={() => {
+                      // navigate to about page
+                      window.location.href = "/about";
+                    }}
+                  >
                     Learn More
                   </button>
                 </div>
               </div>
-              <div className="relative">
-                <div className="bg-white rounded-2xl shadow-2xl p-8">
-                  <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 bg-cyan-500 rounded-lg flex items-center justify-center mr-4">
+              <div className="relative mt-4 sm:mt-0">
+                <div className="border-t-1 border-l-1 border-b-4 border-r-4 border-[#38b6ff] shadow-[5px_5px_10px_#38b6ff] rounded-2xl p-4 sm:p-6 md:p-6">
+                  <div className="flex items-center mb-3 sm:mb-4">
+                    <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#38b6ff] rounded-lg flex items-center justify-center mr-3 sm:mr-4">
                       <svg
-                        className="w-6 h-6 text-white"
+                        className="w-5 h-5 sm:w-6 sm:h-6 text-white"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -60,14 +120,14 @@ function HomePage() {
                       </svg>
                     </div>
                     <div>
-                      <h3 className="text-xl font-semibold text-gray-900">
+                      <h3 className="text-lg sm:text-xl font-semibold text-[#38b6ff]">
                         Health Vault
                       </h3>
-                      <p className="text-gray-500">All records in one place</p>
+                      <p className="text-[#38b6ff]">All records in one place</p>
                     </div>
                     <div className="ml-auto">
                       <svg
-                        className="w-6 h-6 text-gray-400"
+                        className="w-6 h-6 text-black"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -99,14 +159,14 @@ function HomePage() {
                           />
                         </svg>
                       </div>
-                      <h4 className="font-medium text-gray-900">Blood Test</h4>
-                      <p className="text-sm text-gray-500">Mar 2024</p>
+                      <h4 className="font-medium text-[#05395e]">Blood Test</h4>
+                      <p className="text-sm text-[#05395e]">Mar 2024</p>
                     </div>
 
                     <div className="bg-gray-50 rounded-lg p-4">
-                      <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                      <div className="w-10 h-10 bg-[#38b6ff]/10 rounded-lg flex items-center justify-center mb-3">
                         <svg
-                          className="w-5 h-5 text-blue-500"
+                          className="w-5 h-5 text-[#38b6ff]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -118,15 +178,16 @@ function HomePage() {
                             d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"
                           />
                         </svg>
+                        -
                       </div>
-                      <h4 className="font-medium text-gray-900">MRI Scan</h4>
-                      <p className="text-sm text-gray-500">Feb 2024</p>
+                      <h4 className="font-medium text-[#05395e]">MRI Scan</h4>
+                      <p className="text-sm text-[#05395e]/80">Feb 2024</p>
                     </div>
 
                     <div className="bg-gray-50 rounded-lg p-4">
-                      <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                      <div className="w-10 h-10 bg-[#38b6ff]/10 rounded-lg flex items-center justify-center mb-3">
                         <svg
-                          className="w-5 h-5 text-green-500"
+                          className="w-5 h-5 text-[#38b6ff]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -139,16 +200,16 @@ function HomePage() {
                           />
                         </svg>
                       </div>
-                      <h4 className="font-medium text-gray-900">
+                      <h4 className="font-medium text-[#05395e]">
                         Prescription
                       </h4>
-                      <p className="text-sm text-gray-500">Jan 2024</p>
+                      <p className="text-sm text-[#05395e]/80">Jan 2024</p>
                     </div>
 
                     <div className="bg-gray-50 rounded-lg p-4">
-                      <div className="w-10 h-10 bg-gray-100 rounded-lg flex items-center justify-center mb-3">
+                      <div className="w-10 h-10 bg-[#b4b4b4]/20 rounded-lg flex items-center justify-center mb-3">
                         <svg
-                          className="w-5 h-5 text-gray-400"
+                          className="w-5 h-5 text-[#05395e]"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
@@ -161,14 +222,16 @@ function HomePage() {
                           />
                         </svg>
                       </div>
-                      <h4 className="font-medium text-gray-400">Add more...</h4>
+                      <h4 className="font-medium text-[#05395e]">
+                        Add more...
+                      </h4>
                     </div>
                   </div>
 
-                  <div className="bg-purple-50 rounded-lg p-4">
+                  <div className="bg-[#38b6ff]/10 rounded-lg p-4">
                     <div className="flex items-center mb-2">
                       <svg
-                        className="w-5 h-5 text-purple-600 mr-2"
+                        className="w-5 h-5 text-[#38b6ff] mr-2"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -180,11 +243,9 @@ function HomePage() {
                           d="M13 10V3L4 14h7v7l9-11h-7z"
                         />
                       </svg>
-                      <h4 className="font-medium text-purple-600">
-                        AI Insight
-                      </h4>
+                      <h4 className="font-medium text-[#38b6ff]">AI Insight</h4>
                     </div>
-                    <p className="text-sm text-gray-700">
+                    <p className="text-sm text-[#0F172A]">
                       Your vitamin D levels show improvement since last test.
                       Consider outdoor activities.
                     </p>
@@ -197,17 +258,17 @@ function HomePage() {
       </section>
 
       {/* Three Features Section */}
-      <section id="features" className="py-20 bg-white">
+      <section id="features" className="py-10 bg-white">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
+            <div className="text-center mb-6">
               <h2 className="text-4xl font-bold mb-4">
-                Three Features That{" "}
-                <span className="bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">
-                  Everything
+                The three pillars redefining{" "}
+                <span className="bg-gradient-to-r from-[#05395e] to-[#38b6ff] bg-clip-text text-transparent">
+                  how you manage your health.
                 </span>
               </h2>
-              <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+              <p className="text-lg text-black max-w-3xl mx-auto">
                 Kenko transforms how you manage, share, and leverage your health
                 data with AI-powered tools designed for modern healthcare needs.
               </p>
@@ -215,11 +276,16 @@ function HomePage() {
 
             <div className="grid md:grid-cols-3 gap-8">
               {/* Feature 1: DICOM Sharing */}
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8 transition-all hover:shadow-lg hover:shadow-blue-200/50 hover:from-blue-100 hover:to-blue-200 transform hover:-translate-y-1 duration-300 cursor-pointer">
+              <div
+                className="bg-gradient-to-br from-blue-400 to-blue-100 border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+ hover:-translate-y-2 rounded-xl p-8 transition-all hover:shadow-lg hover:shadow-blue-200/50 hover:from-blue-100 hover:to-blue-200 transform duration-300 cursor-pointer"
+              >
                 <div className="mb-6">
-                  <div className="bg-blue-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-blue-300/40 border-2 border-white">
+                  <div className="bg-[#38b6ff]/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-[#38b6ff]/20 border-2 border-white">
                     <svg
-                      className="w-6 h-6 text-blue-600"
+                      className="w-6 h-6 text-[#3C53E8]"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -232,16 +298,16 @@ function HomePage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-blue-700">
+                  <h3 className="text-xl font-bold mb-2 text-[#0F172A]">
                     Effortless DICOM Sharing
                   </h3>
-                  <p className="text-gray-600 mb-4">
+                  <p className="text-[#05395e]/80 mb-4">
                     View, annotate, and securely share radiology scans with any
                     doctor worldwide in seconds.
                   </p>
                   <a
-                    href="/Homedicom"
-                    className="inline-f-lex items-center text-blue-600 font-medium hover:text-blue-700"
+                    onClick={() => (window.location.href = "/dicom")}
+                    className="inline-flex items-center text-[#3C53E8] font-medium hover:text-[#3C53E8]/80"
                   >
                     Explore DICOM Sharing
                     <svg
@@ -331,11 +397,16 @@ function HomePage() {
               </div>
 
               {/* Feature 2: AI Medical Scanner */}
-              <div className="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8 transition-all hover:shadow-lg hover:shadow-green-200/50 hover:from-green-100 hover:to-green-200 transform hover:-translate-y-1 duration-300 cursor-pointer">
+              <div
+                className="bg-gradient-to-br from-blue-400 to-blue-100 border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+ hover:-translate-y-2 rounded-xl p-8 transition-all hover:shadow-lg hover:shadow-blue-200/50 hover:from-blue-100 hover:to-blue-200 transform duration-300 cursor-pointer"
+              >
                 <div className="mb-6">
-                  <div className="bg-green-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-green-300/40 border-2 border-white">
+                  <div className="bg-[#05395e]/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-[#05395e]/10 border-2 border-white">
                     <svg
-                      className="w-6 h-6 text-green-600"
+                      className="w-6 h-6 text-[#3C53E8]"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -348,7 +419,7 @@ function HomePage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-green-700">
+                  <h3 className="text-xl font-bold mb-2 text-[#0F172A]">
                     AI Medical Scanner
                   </h3>
                   <p className="text-gray-600 mb-4">
@@ -356,8 +427,8 @@ function HomePage() {
                     documents. Our AI instantly structures the data.
                   </p>
                   <a
-                    href="/Homescanner"
-                    className="inline-flex items-center text-green-600 font-medium hover:text-green-700"
+                    onClick={() => (window.location.href = "/scanner")}
+                    className="inline-flex items-center text-[#3C53E8] font-medium hover:text-[#3C53E8]/80"
                   >
                     Explore Kenkoo's Scanner
                     <svg
@@ -381,9 +452,9 @@ function HomePage() {
                   onClick={() => (window.location.href = "/scanner")}
                 >
                   <div className="flex items-center mb-3">
-                    <div className="w-8 h-8 bg-green-100 rounded-md flex items-center justify-center mr-2">
+                    <div className="w-8 h-8 bg-blue-100 rounded-md flex items-center justify-center mr-2">
                       <svg
-                        className="w-4 h-4 text-green-600"
+                        className="w-4 h-4 text-[#38b6ff]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -430,11 +501,11 @@ function HomePage() {
 
                   <div className="flex items-center text-xs text-gray-600">
                     <div className="flex items-center mr-4">
-                      <div className="w-4 h-4 bg-green-100 rounded-full flex items-center justify-center mr-1">
+                      <div className="w-4 h-4 bg-blue-100 rounded-full flex items-center justify-center mr-1">
                         <svg
-                          className="w-3 h-3 text-green-600"
+                          className="w-3 h-3 text-[#38b6ff]"
                           fill="none"
-                          stroke="currentColor"
+                          stroke="blue"
                           viewBox="0 0 24 24"
                         >
                           <path
@@ -449,7 +520,7 @@ function HomePage() {
                     </div>
                     <div className="ml-auto">
                       <svg
-                        className="w-5 h-5 text-green-500"
+                        className="w-5 h-5 text-[#38b6ff]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -467,11 +538,16 @@ function HomePage() {
               </div>
 
               {/* Feature 3: Global Specialists */}
-              <div className="bg-gradient-to-br from-purple-50 to-purple-100 rounded-xl p-8 transition-all hover:shadow-lg hover:shadow-purple-200/50 hover:from-purple-100 hover:to-purple-200 transform hover:-translate-y-1 duration-300 cursor-pointer">
+              <div
+                className="bg-gradient-to-br from-blue-400 to-blue-100 border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+ hover:-translate-y-1 transition-all rounded-xl p-8 hover:shadow-lg hover:shadow-blue-200/50 hover:from-blue-100 hover:to-blue-200 transform  duration-300 cursor-pointer"
+              >
                 <div className="mb-6">
-                  <div className="bg-purple-100 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-purple-300/40 border-2 border-white">
+                  <div className="bg-[#05395e]/10 w-12 h-12 rounded-lg flex items-center justify-center mb-4 shadow-md shadow-purple-300/40 border-2 border-white">
                     <svg
-                      className="w-6 h-6 text-purple-600"
+                      className="w-6 h-6 text-[#3C53E8]"
                       fill="none"
                       stroke="currentColor"
                       viewBox="0 0 24 24"
@@ -484,7 +560,7 @@ function HomePage() {
                       />
                     </svg>
                   </div>
-                  <h3 className="text-xl font-bold mb-2 text-purple-700">
+                  <h3 className="text-xl font-bold mb-2 text-[#0F172A]">
                     Global Specialists & Monthly Support
                   </h3>
                   <p className="text-gray-600 mb-4">
@@ -492,8 +568,8 @@ function HomePage() {
                     plus monthly health check-ins with your care team.
                   </p>
                   <a
-                    href="/Homecons"
-                    className="inline-flex items-center text-purple-600 font-medium hover:text-purple-700"
+                    onClick={() => (window.location.href = "/consultancy")}
+                    className="inline-flex items-center text-[#3C53E8] font-medium hover:text-[#3C53E8]/80"
                   >
                     Explore Kenkoo's Specialists
                     <svg
@@ -513,13 +589,13 @@ function HomePage() {
                 </div>
 
                 <div
-                  className="bg-white rounded-lg p-4 shadow-sm cursor-pointer"
+                  className="bg-white rounded-lg p-4 shadow-sm cursor-pointer border border-[#b4b4b4]/20"
                   onClick={() => (window.location.href = "/consultancy")}
                 >
                   <div className="flex items-center mb-3">
-                    <div className="w-8 h-8 bg-purple-100 rounded-md flex items-center justify-center mr-2">
+                    <div className="w-8 h-8 bg-[#38b6ff]/10 rounded-md flex items-center justify-center mr-2">
                       <svg
-                        className="w-4 h-4 text-purple-600"
+                        className="w-4 h-4 text-[#38b6ff]"
                         fill="none"
                         stroke="currentColor"
                         viewBox="0 0 24 24"
@@ -533,14 +609,14 @@ function HomePage() {
                       </svg>
                     </div>
                     <div>
-                      <h4 className="font-medium text-sm">
+                      <h4 className="font-medium text-sm text-[#05395e]">
                         Video Consultation
                       </h4>
                     </div>
                   </div>
 
                   <div className="flex items-center mb-3">
-                    <div className="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center mr-3 relative">
+                    <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-3 relative">
                       <span className="text-xs font-medium">DS</span>
                       <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-2 border-white"></div>
                     </div>
@@ -552,11 +628,11 @@ function HomePage() {
                     </div>
                   </div>
 
-                  <div className="bg-purple-50 rounded-md py-2 px-3 text-xs text-purple-700 mb-3 text-center">
+                  <div className="bg-[#38b6ff]/10 rounded-md py-2 px-3 text-xs text-[#05395e] mb-3 text-center">
                     Available for consultation
                   </div>
 
-                  <button className="w-full bg-purple-600 text-white py-2 px-4 rounded-md font-medium text-sm hover:bg-purple-700 transition-colors">
+                  <button className="w-full bg-blue-600 text-white py-2 px-4 rounded-md font-medium text-sm hover:bg-purple-700 transition-colors">
                     Schedule Monthly Check-In
                   </button>
                 </div>
@@ -567,29 +643,34 @@ function HomePage() {
       </section>
 
       {/* Why Kenko is Different Section */}
-      <section className="py-20 bg-white border-t border-gray-100">
+      <section className="py-20 bg-white border-t border-[#b4b4b4]/10">
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-5xl font-bold mb-6">
+              <h2 className="text-4xl font-bold mb-6 text-[#05395e]">
                 Why Kenko is{" "}
-                <span className="bg-gradient-to-r from-blue-500 to-teal-400 bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#05395e] to-[#38b6ff] bg-clip-text text-transparent">
                   Different
                 </span>
               </h2>
-              <p className="text-lg text-gray-700 max-w-4xl mx-auto">
+              <p className="text-lg text-black max-w-4xl mx-auto">
                 While traditional health apps focus on appointments and basic
                 records, Kenko reimagines healthcare data with AI, global
                 connectivity, and patient empowerment.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-12 mt-16">
+            <div className="grid md:grid-cols-3 gap-12 mt-16 ">
               {/* Patient-First AI */}
-              <div className="text-center p-6 rounded-xl bg-gradient-to-br from-blue-50 to-blue-100 hover:from-blue-100 hover:to-blue-200 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-blue-200/50 cursor-pointer">
-                <div className="bg-blue-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-blue-300/50">
+              <div
+                className="border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+hover:over:translate-y-0.5 text-center p-6 rounded-xl bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-gray-100 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-[#05395e]/10 cursor-pointer border"
+              >
+                <div className="bg-[#38b6ff]/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-[#38b6ff]/20">
                   <svg
-                    className="w-12 h-12 text-blue-500"
+                    className="w-12 h-12 text-[#38b6ff]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -620,20 +701,25 @@ function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 text-blue-700">
+                <h3 className="text-2xl font-bold mb-3 text-[#05395e]">
                   Patient-First AI
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-black">
                   Advanced AI that works for you, not healthcare systems. Get
                   personalized insights and recommendations.
                 </p>
               </div>
 
               {/* ABDM-Ready */}
-              <div className="text-center p-6 rounded-xl bg-gradient-to-br from-green-50 to-green-100 hover:from-green-100 hover:to-green-200 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-green-200/50 cursor-pointer">
-                <div className="bg-green-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-green-300/50">
+              <div
+                className="border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+hover:over:translate-y-0.5 text-center p-6 rounded-xl bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-gray-100 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-[#05395e]/10 cursor-pointer border"
+              >
+                <div className="bg-[#38b6ff]/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-[#38b6ff]/20">
                   <svg
-                    className="w-12 h-12 text-green-500"
+                    className="w-12 h-12 text-[#38b6ff]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -646,20 +732,25 @@ function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 text-green-700">
+                <h3 className="text-2xl font-bold mb-3 text-[#05395e]">
                   ABDM-Ready
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-black">
                   Built for India's digital health ecosystem. Seamlessly
                   integrate with government health initiatives.
                 </p>
               </div>
 
               {/* Global Network */}
-              <div className="text-center p-6 rounded-xl bg-gradient-to-br from-purple-50 to-purple-100 hover:from-purple-100 hover:to-purple-200 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-purple-200/50 cursor-pointer">
-                <div className="bg-purple-50 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-purple-300/50">
+              <div
+                className="border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md
+active:scale-95
+hover:over:translate-y-0.5 text-center p-6 rounded-xl bg-gradient-to-br from-white to-gray-50 hover:from-gray-50 hover:to-gray-100 transition-all duration-300 transform hover:-translate-y-2 hover:shadow-lg shadow-[#05395e]/10 cursor-pointer"
+              >
+                <div className="bg-[#38b6ff]/10 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white shadow-md shadow-[#38b6ff]/20">
                   <svg
-                    className="w-12 h-12 text-purple-500"
+                    className="w-12 h-12 text-[#38b6ff]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -672,10 +763,10 @@ function HomePage() {
                     />
                   </svg>
                 </div>
-                <h3 className="text-2xl font-bold mb-3 text-purple-700">
+                <h3 className="text-2xl font-bold mb-3 text-[#05395e]">
                   Global Network
                 </h3>
-                <p className="text-gray-600">
+                <p className="text-black">
                   Access specialists worldwide. Break down geographical barriers
                   to quality healthcare.
                 </p>
@@ -690,17 +781,20 @@ function HomePage() {
         <div className="container mx-auto px-4">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16">
-              <h2 className="text-4xl font-bold text-gray-900 mb-6">
+              <h2 className="text-4xl font-bold text-[#05395e] mb-6">
                 Kenkoo means health™
               </h2>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              <p className="text-xl text-black max-w-3xl mx-auto">
                 When organisations use Kenkoo, everyone benefits
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-              <div className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                <div className="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
+              <div
+                className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md"
+              >
+                <div className="w-16 h-16 bg-indigo-100 rounded-xl flex items-center justify-center mb-6 ">
                   <svg
                     className="w-8 h-8 text-indigo-600"
                     fill="none"
@@ -723,7 +817,10 @@ function HomePage() {
                 </h3>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow">
+              <div
+                className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md"
+              >
                 <div className="w-16 h-16 bg-emerald-100 rounded-xl flex items-center justify-center mb-6">
                   <svg
                     className="w-8 h-8 text-emerald-600"
@@ -747,7 +844,10 @@ function HomePage() {
                 </h3>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow">
+              <div
+                className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md"
+              >
                 <div className="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
                   <svg
                     className="w-8 h-8 text-purple-600"
@@ -767,15 +867,18 @@ function HomePage() {
                   Reduces burnout and frustration for both clinicians &
                   patients.
                 </p>
-                <h3 className="text-xl font-semibold text-purple-600">
+                <h3 className="text-xl font-semibold text-[#05395e]">
                   Happier
                 </h3>
               </div>
 
-              <div className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow">
-                <div className="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+              <div
+                className="bg-gray-50 rounded-xl p-8 hover:shadow-lg transition-shadow border-t-1 border-l-1 border-b-4 border-r-4 border-slate-900
+shadow-md"
+              >
+                <div className="w-16 h-16 bg-[#38b6ff]/10 rounded-xl flex items-center justify-center mb-6">
                   <svg
-                    className="w-8 h-8 text-blue-600"
+                    className="w-8 h-8 text-[#38b6ff]"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -788,10 +891,10 @@ function HomePage() {
                     />
                   </svg>
                 </div>
-                <p className="text-gray-600 leading-relaxed mb-4">
+                <p className="text-black leading-relaxed mb-4">
                   Faster and clearer comms; keeps both parties aligned.
                 </p>
-                <h3 className="text-xl font-semibold text-blue-600">
+                <h3 className="text-xl font-semibold text-[#05395e]">
                   Connected
                 </h3>
               </div>
@@ -801,29 +904,31 @@ function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-br from-blue-600 via-blue-500 to-teal-400 text-white">
+      <section className="py-20 bg-gradient-to-r from-[#1b236e] via-[#3C53E8] to-[#4f46e5] text-white">
         <div className="container mx-auto px-4">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-10">
               <h2 className="text-5xl font-bold mb-6">
                 Be part of the future of
-                <span className="block text-teal-100">healthcare records</span>
+                <span className="block text-[#38b6ff]/90">
+                  healthcare records
+                </span>
               </h2>
-              <p className="text-xl text-blue-100 max-w-3xl mx-auto">
+              <p className="text-xl text-white/80 max-w-3xl mx-auto">
                 Join thousands of patients who are revolutionizing their
                 healthcare journey with AI-powered insights, seamless sharing,
                 and global medical expertise.
               </p>
             </div>
 
-            <div className="bg-blue-400/20 backdrop-blur-sm rounded-xl p-8 mb-10">
+            <div className="bg-[#38b6ff]/10 backdrop-blur-sm rounded-xl p-8 mb-10">
               <div className="flex flex-col md:flex-row gap-4">
                 <input
                   type="email"
                   placeholder="Enter your email for early access"
-                  className="flex-grow bg-blue-400/20 backdrop-blur-sm text-white placeholder-blue-200 px-6 py-4 rounded-lg border border-blue-300/30 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  className="flex-grow bg-[#38b6ff]/20 backdrop-blur-sm text-white placeholder-white/70 px-6 py-4 rounded-lg border border-white/30 focus:outline-none focus:ring-2 focus:ring-white/50"
                 />
-                <button className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-50 transition-colors flex items-center justify-center">
+                <button className="bg-white text-[#05395e] px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/90 transition-colors flex items-center justify-center">
                   Get Early Access
                   <svg
                     className="w-5 h-5 ml-2"
@@ -915,28 +1020,16 @@ function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-gray-400 py-8">
+      <footer className="bg-gray-900 text-[#b4b4b4] py-8">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {/* Logo and Description */}
             <div>
               <div className="flex items-center mb-2">
-                <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-2">
-                  <svg
-                    className="w-5 h-5 text-white"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                    />
-                  </svg>
-                </div>
-                <span className="text-white text-lg font-bold">Kenko</span>
+                {/* <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center mr-2">
+                  <img src="/public/kenkoologo.jpg" alt="" />
+                </div> */}
+                <span className="text-white text-lg font-bold">Kenkoo</span>
               </div>
               <p className="text-gray-400 text-sm">
                 AI-powered digital health vault for the future of healthcare.

@@ -60,14 +60,14 @@ const AboutKenko = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-white text-blue-900">
+    <div className="min-h-screen bg-white text-[#05395e]">
       {/* Hero Section */}
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-5xl md:text-6xl font-bold text-blue-900 mb-6">
+          <h1 className="text-5xl md:text-6xl font-bold bg-gradient-to-r from-[#05395e] to-[#38b6ff] bg-clip-text text-transparent mb-6">
             About Kenko Healthcare
           </h1>
-          <p className="text-xl text-blue-800 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl text-[#05395e] max-w-4xl mx-auto leading-relaxed">
             We're revolutionizing how patients access and control their medical
             information. Kenko puts the power of your health data back in your
             hands, making healthcare more accessible, affordable, and
@@ -80,41 +80,28 @@ const AboutKenko = () => {
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl p-8 text-center">
-            <h2 className="text-4xl font-bold text-blue-900 mb-8">
+            <h2 className="text-4xl font-bold text-[#05395e] mb-8">
               🤔 Why We Exist
             </h2>
-            <p className="text-xl text-blue-800 leading-relaxed max-w-4xl mx-auto">
-              In India, critical medical decisions are still made with:
-              <br />
-              Paper prescriptions that get lost
-              <br />
-              CD-ROM scans that can’t be opened on phones
-              <br />
-              WhatsApp-forwarded reports with missing pages
-              <br />
-              Kenko bridges this gap with AI-powered document intelligence and
-              India’s first true mobile DICOM solution.
-              <br />
-              🔍 What Makes Us Different
-              <br />
-              1. Built for Indian Healthcare’s Realities Regional Language OCR:
-              Reads handwritten prescriptions in Hindi, Marathi, etc.
-              <br />
-              Lab Report AI: Trained on 50K+ Indian diagnostic formats
-              (Thyrocare, SRL, etc.)
-              <br />
-              Offline Mode: Works in clinics with patchy internet
-              <br />
-              2. Beyond Generic Scanners DICOM-to-Mobile: View MRIs/CTs with
-              windowing controls on any smartphone Smart NFC Cards: Share
-              records faster than WhatsApp (even with non-techies) AI Safety
-              Checks: Flags drug conflicts in regional meds (e.g., Dolo-650 +
-              ACE inhibitors)
-              <br />
-              3. Doctor-First Design 1-Click EMR Sync: Works with Practo, Bajaj
-              Finserv Health, etc. Voice-to-SOAP Notes: AI drafts clinical
-              summaries during consults Rural Optimized: 10MB app size
-              for low-end phones
+            <p className="text-xl text-[#05395e] leading-relaxed max-w-4xl mx-auto">
+              We are a team of 19-year-old innovators passionate about
+              reimagining healthcare accessibility. At Kenko, we believe
+              patients deserve more than scattered files, lost CDs, and
+              fragmented care. That’s why we are building a patient-first health
+              vault that unifies DICOM scans, prescriptions, and reports into a
+              single, secure ecosystem. Unlike generic telemedicine apps, Kenko
+              focuses on infrastructure, not transactions. Our AI-powered
+              scanner converts paper-based medical records into structured,
+              searchable timelines, while our DICOM module makes heavy imaging
+              files as easy to share as a link. Beyond storage, Kenko brings
+              global specialist consultations and continuous monthly care,
+              acting like a digital family physician for patients with long-term
+              conditions. We are currently in the MVP stage, refining our
+              technology and engaging with doctors, patients, and mentors. Our
+              vision is to bring transparency, continuity, and true patient
+              ownership into healthcare — creating an ecosystem where medical
+              data is not lost, siloed, or ignored, but actively works
+              to improve lives.
             </p>
           </div>
         </div>
@@ -123,7 +110,7 @@ const AboutKenko = () => {
       {/* Features Section */}
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <h2 className="text-4xl font-bold text-blue-900 text-center mb-12">
+          <h2 className="text-4xl font-bold text-[#05395e] text-center mb-12">
             Why Choose Kenko?
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -133,10 +120,10 @@ const AboutKenko = () => {
                 className="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow"
               >
                 <div className="text-4xl mb-4">{feature.icon}</div>
-                <h3 className="text-xl font-bold text-blue-900 mb-4">
+                <h3 className="text-xl font-bold text-[#05395e] mb-4">
                   {feature.title}
                 </h3>
-                <p className="text-blue-800 leading-relaxed">
+                <p className="text-[#05395e] leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -148,7 +135,7 @@ const AboutKenko = () => {
       {/* Statistics Section */}
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-r from-blue-600 to-blue-800 rounded-2xl shadow-xl p-12">
+          <div className="bg-gradient-to-r from-[#05395e] to-[#38b6ff] rounded-2xl shadow-xl p-12">
             <h2 className="text-4xl font-bold text-white text-center mb-12">
               Kenko by the Numbers
             </h2>
@@ -158,7 +145,7 @@ const AboutKenko = () => {
                   <div className="text-4xl md:text-5xl font-bold text-white mb-2">
                     {stat.number}
                   </div>
-                  <div className="text-blue-200 font-medium">{stat.label}</div>
+                  <div className="text-white/80 font-medium">{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -170,14 +157,14 @@ const AboutKenko = () => {
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl p-12">
-            <h2 className="text-4xl font-bold text-blue-900 text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#05395e] text-center mb-12">
               Benefits for Patients
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {benefits.map((benefit, index) => (
                 <div key={index} className="flex items-start space-x-3">
-                  <div className="text-green-500 text-xl mt-1">✓</div>
-                  <p className="text-lg text-blue-800">{benefit}</p>
+                  <div className="text-[#38b6ff] text-xl mt-1">✓</div>
+                  <p className="text-lg text-[#05395e]">{benefit}</p>
                 </div>
               ))}
             </div>
@@ -188,14 +175,14 @@ const AboutKenko = () => {
       {/* Technology Section */}
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="bg-gradient-to-r from-purple-600 to-purple-800 rounded-2xl shadow-xl p-12 text-white">
+          <div className="bg-gradient-to-r from-[#05395e] to-[#38b6ff] rounded-2xl shadow-xl p-12 text-white">
             <h2 className="text-4xl font-bold text-center mb-8">
               Cutting-Edge Technology
             </h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div>
                 <h3 className="text-2xl font-bold mb-4">Advanced Security</h3>
-                <ul className="space-y-2 text-purple-100">
+                <ul className="space-y-2 text-white/80">
                   <li>• End-to-end encryption</li>
                   <li>• HIPAA compliance</li>
                   <li>• Multi-factor authentication</li>
@@ -204,7 +191,7 @@ const AboutKenko = () => {
               </div>
               <div>
                 <h3 className="text-2xl font-bold mb-4">Smart Features</h3>
-                <ul className="space-y-2 text-purple-100">
+                <ul className="space-y-2 text-white/80">
                   <li>• AI-powered insights</li>
                   <li>• Automated reminders</li>
                   <li>• Intelligent data organization</li>
@@ -220,10 +207,10 @@ const AboutKenko = () => {
       <section className="py-16 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="bg-white rounded-2xl shadow-xl p-12">
-            <h2 className="text-4xl font-bold text-blue-900 text-center mb-12">
+            <h2 className="text-4xl font-bold text-[#05395e] text-center mb-12">
               Contact Us
             </h2>
-            <p className="text-xl text-blue-800 text-center mb-12 max-w-3xl mx-auto">
+            <p className="text-xl text-[#05395e] text-center mb-12 max-w-3xl mx-auto">
               Get in touch with our team for support, partnerships, or any
               questions about Kenko Healthcare.
             </p>
@@ -248,7 +235,8 @@ const AboutKenko = () => {
               </div>
 
               {/* Phone */}
-              <div className="text-center p-6 bg-green-50 rounded-xl hover:bg-green-100 transition-colors">
+              <div className="text-center p-6 bg-green-50 rounded-xl hover:bg-green-100 transition-colors"
+              onClick={()=>(window.location.href="https://wa.me/919356382295")}>
                 <div className="text-4xl mb-4">📞</div>
                 <h3 className="text-xl font-bold text-green-900 mb-2">Phone</h3>
                 <a
@@ -296,15 +284,15 @@ const AboutKenko = () => {
                 </p>
               </div>
 
-              {/* GitHub */}
+              {/* Facebook */}
               <div className="text-center p-6 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
                 <div className="text-4xl mb-4">🐙</div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">GitHub</h3>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Facebook</h3>
                 <p className="text-gray-700 font-medium">
-                  github.com/kenkohealth
+                  @kenkohealthcare
                 </p>
                 <p className="text-gray-600 text-sm mt-2">
-                  Open source projects
+                  Health tips & updates
                 </p>
               </div>
 
@@ -330,43 +318,11 @@ const AboutKenko = () => {
                 Our team is here to help you with any questions about Kenko
                 Healthcare.
               </p>
-              <button className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors">
+              <button
+                className="bg-blue-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                onClick={() => navigate("/contact")}
+              >
                 Send us a Message
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto text-center">
-          <div className="bg-white rounded-2xl shadow-xl p-12">
-            <h2 className="text-4xl font-bold text-blue-900 mb-6">
-              Ready to Take Control?
-            </h2>
-            <p className="text-xl text-blue-800 mb-8 max-w-2xl mx-auto">
-              Join thousands of patients who have already transformed their
-              healthcare experience with Kenko.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <button
-                onClick={() => {
-                  navigate("/login");
-                  // Scroll to top of the new page
-                  setTimeout(() => {
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }, 100);
-                }}
-                className="bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-700 transition-colors shadow-lg hover:shadow-xl transform hover:-translate-y-1"
-              >
-                Get Started Today
-              </button>
-              <button
-                onClick={() => navigate("/blogs")}
-                className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-blue-600 hover:text-white transition-colors"
-              >
-                Learn More
               </button>
             </div>
           </div>
@@ -379,21 +335,9 @@ const AboutKenko = () => {
             {/* Logo and Description */}
             <div>
               <div className="flex items-center mb-2">
-                <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-2">
-                  <svg
-                    className="w-5 h-5 text-white"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
-                    />
-                  </svg>
-                </div>
+                {/* <div className="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center mr-2">
+                  <img src="public/kenkoologo.jpg" alt="" />
+                </div> */}
                 <span className="text-white text-lg font-bold">Kenko</span>
               </div>
               <p className="text-gray-400 text-sm">
