@@ -70,10 +70,18 @@ function HomePage() {
                     
                     
                     "
+                    // onClick={() => {
+                    //   // document
+                    //   //   .getElementById("features")
+                    //   //   .scrollIntoView({ behavior: "smooth" });
+                    //   window.location.href = "https://kenkoo-frontend.onrender.com/";
+                    // }}
                     onClick={() => {
-                      document
-                        .getElementById("features")
-                        .scrollIntoView({ behavior: "smooth" });
+                      window.open(
+                        "https://kenkoo-frontend.onrender.com/",
+                        "_blank",
+                        "noopener,noreferrer",
+                      );
                     }}
                   >
                     Start Today
