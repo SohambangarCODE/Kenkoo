@@ -1,8 +1,8 @@
 import React from "react";
 import { useEffect, useRef, useState } from "react";
-import GeminiChatbot from "../GeminiChatbot"; // Adjust path if needed
-import Particles from "../particles"; // Adjust path if needed
-import AnimatedContent from "../AnimatedContent"; // Adjust path if needed
+import GeminiChatbot from "../GeminiChatbot";
+import Particles from "../Particles";
+import AnimatedContent from "../AnimatedContent";
 
 function HomePage() {
   return (
